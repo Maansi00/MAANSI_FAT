@@ -1,0 +1,110 @@
+DA-1: RPC Framework with Type Validation
+
+Procedure:
+
+Define a StudentProfile class containing name (string), id (integer), and grades (list of integers).
+Design a client-server RPC architecture where the client sends a request and the server executes the function remotely.
+Implement marshalling to convert the StudentProfile object into JSON format for transmission.
+Implement unmarshalling on the server side to reconstruct the object from JSON.
+Create a validate_types() function to check that name is string, id is integer, and grades is a list of integers. Raise TypeError if mismatch occurs.
+Implement calculate_grade_average() to compute the average of grades.
+On the server side, receive request, validate data, execute function, and send result back.
+On the client side, send request and display response.
+Test with valid input to get correct average.
+Test with invalid input (e.g., id as string) to verify error handling.
+
+Conclusion: RPC enables remote execution with proper data validation ensuring correctness.
+
+DA-2: MQTT Publish–Subscribe using Node-RED
+
+Procedure:
+
+Install Node-RED and MQTT broker (Mosquitto).
+Open Node-RED interface in browser.
+Design pub-sub system using MQTT nodes.
+Create Publisher 1 sending temperature data to topic home/temperature.
+Create Publisher 2 sending humidity data to topic home/humidity.
+Create a status publisher sending system state to home/status with retain flag.
+Configure MQTT broker (localhost:1883).
+Create a wildcard subscriber using topic home/# to receive all messages.
+Connect subscriber to debug node to view messages.
+Create dashboard with gauges and text display for live data.
+Deploy the flow and test message transmission.
+Demonstrate QoS levels: QoS 0 (no guarantee), QoS 1 (at least once), QoS 2 (exactly once).
+Demonstrate retained messages for status updates.
+
+Conclusion: MQTT enables efficient real-time communication using publish-subscribe model with scalability.
+
+DA-3: Lamport’s Distributed Mutual Exclusion
+
+Procedure:
+
+Initialize N processes, each with a Lamport logical clock.
+Implement clock update rule: clock = max(local, received) + 1.
+When a process wants to enter critical section, it sends REQUEST to all processes.
+Add request to local queue with timestamp.
+Process waits until it receives replies from all and has the smallest timestamp.
+Enter critical section ensuring only one process executes at a time.
+After execution, send RELEASE message to all processes.
+Remove request from queue and update others.
+Use SimPy to simulate process execution and message passing.
+Use Streamlit to visualize simulation steps.
+Verify safety property: only one process in critical section.
+Analyze message complexity which grows as O(N²).
+
+Conclusion: Lamport’s algorithm ensures mutual exclusion using logical clocks without a central coordinator.
+
+DA-4: Distributed Deadlock Detection (Wait-For Graph)
+
+Procedure:
+
+Define multiple processes competing for resources.
+Construct Wait-For Graph where nodes represent processes and edges represent dependencies.
+Initialize distributed environment with local graphs at each site.
+When a process waits for another, add edge Pi → Pj.
+Implement probe-based or cycle detection algorithm.
+Detect cycles in graph to identify deadlock.
+Example: P0 → P1, P1 → P2, P2 → P0 forms a cycle.
+Use SimPy to simulate process execution and waiting.
+Use Streamlit to display dependencies and detection results.
+Run simulation and observe deadlock condition.
+If cycle exists, display “Deadlock Detected”.
+
+Conclusion: Deadlock is detected by identifying cycles in the Wait-For Graph in distributed systems.
+
+DA-5: Chord Peer-to-Peer Lookup Protocol
+
+Procedure:
+
+Arrange N nodes in a circular ring structure.
+Assign each node a unique ID.
+Maintain successor and finger table for each node.
+Construct finger table using formula successor(n + 2^i).
+Store keys at their successor nodes using hashing.
+Perform lookup starting from any node.
+Forward request using closest preceding node from finger table.
+Continue until correct node (successor of key) is found.
+Use SimPy to simulate message passing and lookup process.
+Use Streamlit to visualize ring, nodes, and lookup path.
+Measure number of hops during lookup.
+Verify efficiency as lookup complexity is O(log N).
+
+Conclusion: Chord protocol enables efficient distributed key lookup using finger tables and ring topology.
+
+📌 GIT COMMANDS (FOR ALL ASSIGNMENTS)
+
+git init
+git remote add origin <repository-url>
+git checkout -b branch-name
+git add .
+git commit -m "description of work"
+git push origin branch-name
+
+Pull latest changes:
+git pull origin main
+
+Switch branch:
+git checkout main
+
+Merge branch:
+git merge branch-name
